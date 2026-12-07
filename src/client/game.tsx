@@ -371,6 +371,10 @@ export function App() {
       : null);
 
   if (error) return <div className="center">{error}</div>;
+  // Wait for the server before choosing tutorial or today, so returning
+  // players never see the tutorial flash.
+  if (!data && (globalThis as { SBT_START?: string }).SBT_START !== 'learn')
+    return <div className="center">Loading the thread…</div>;
 
   const isLearn = mode === 'learn';
   const n = data?.n ?? 0;
