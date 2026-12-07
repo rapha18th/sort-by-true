@@ -1,0 +1,15 @@
+node_modules
+.DS_Store
+dist
+.env
+# Internal tooling, not for the public repo
+tools/mock.ts
+tools/gen.log
+
+# Env and editor leftovers
+.env.*
+!.env.example
+*.log
+.idea/
+*.swp
+Thumbs.db
