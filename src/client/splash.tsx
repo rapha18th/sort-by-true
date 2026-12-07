@@ -46,7 +46,7 @@ export const Splash = () => {
           ? `You made all ${d.comments.length} true in ${d.me.taps} moves.`
           : d
             ? `${d.comments.length} comments. ${lying} of them are lying.`
-            : 'Every comment is lying until you vote.'}
+            : 'The comments are lying. Your only move is the vote.'}
       </div>
       <ol className="steps">
         <li>

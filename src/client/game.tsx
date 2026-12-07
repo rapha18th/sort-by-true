@@ -275,6 +275,12 @@ export function App() {
     getInit()
       .then((d) => {
         setData(d);
+        // Returning players skip the tutorial even when this webview
+        // forgot the local flag (Reddit's app clears it).
+        const returning = d.me !== null || d.streak.best > 0;
+        if (returning) store.set('sbt:learned', '1');
+        if (returning && (globalThis as { SBT_START?: string }).SBT_START !== 'learn')
+          setMode('today');
         setMe(d.me);
         setStats(d.stats);
         setStreak(d.streak);

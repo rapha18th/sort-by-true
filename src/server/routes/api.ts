@@ -116,7 +116,7 @@ api.post('/comment', async (c) => {
   const down = me.votes.filter((x) => x === -1).length;
   const par = parOf(p);
   const verdict = me.taps <= par ? 'Clean solve' : 'Solved';
-  const text = `Sort by True #${n} (${WEEKDAYS[weekdayOf(n)]}) ${'▲'.repeat(up)}${'▼'.repeat(down)}\n\n${verdict} in ${me.taps} vote${me.taps === 1 ? '' : 's'}, par ${par}. Every comment true.`;
+  const text = `Sort by True #${n} (${WEEKDAYS[weekdayOf(n)]}) ${'▲'.repeat(up)}${'▼'.repeat(down)}\n\n${verdict} in ${me.taps} move${me.taps === 1 ? '' : 's'}, best possible ${par}. Every comment true.`;
   try {
     await reddit.submitComment({ id: postId, text, runAs: 'USER' });
     return c.json<CommentResponse>({
