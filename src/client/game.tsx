@@ -303,30 +303,13 @@ export function App() {
   const solved =
     nTrue === comments.length && prog.votes.length === comments.length;
 
-  const reportSolve = (p: Progress) => {
-    if (!data) return;
-    if (!data.username) {
-      setMe({ taps: p.taps, votes: p.votes, order: 0 });
-      return;
-    }
-    postSolve(data.n, p.votes, p.taps)
-      .then((r) => {
-        setMe(r.me);
-        setStats(r.stats);
-        setStreak(r.streak);
-      })
-      .catch((e: unknown) =>
-        showToast(e instanceof Error ? e.message : 'Could not save your solve')
-      );
-  };
-
   const update = (next: Progress) => {
     setProgs((all) => ({ ...all, [key]: next }));
     if (key !== LEARN_KEY)
       store.set(key, JSON.stringify({ votes: next.votes, taps: next.taps }));
     if (!truths(comments, next.votes).every(Boolean)) return;
+    // Daily solves are saved by the effect below, once per thread.
     if (mode === 'learn') store.set('sbt:learned', '1');
-    else if (!me) reportSolve(next);
   };
 
   const onVote = (i: number, dir: number) => {
@@ -359,7 +342,7 @@ export function App() {
     });
   };
 
-  // A solved daily thread whose save never landed (reload, network): save it once now.
+  // Save a solved daily thread once: right after the solve, or on the next open if a save never landed.
   const retried = useRef<string | null>(null);
   useEffect(() => {
     if (mode !== 'today' || !data?.username || !solved || me) return;
@@ -371,7 +354,9 @@ export function App() {
         setStats(r.stats);
         setStreak(r.streak);
       })
-      .catch(() => undefined);
+      .catch((e: unknown) =>
+        showToast(e instanceof Error ? e.message : 'Could not save your solve')
+      );
   }, [mode, data, solved, me, key, prog.votes, prog.taps]);
   const shownMe: MyResult | null =
     me ??
